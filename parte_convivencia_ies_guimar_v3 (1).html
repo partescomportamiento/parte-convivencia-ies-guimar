@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parte de convivencia · IES Güímar</title>
+<style>
+:root{--blue:#173b70;--line:#c9ced6;--bg:#f3f5f8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:16px/1.45 Arial,sans-serif;color:#20242a}
+header{background:#fff;border-bottom:1px solid var(--line);padding:22px 16px;text-align:center}
+header h1{font-size:23px;margin:0;color:var(--blue)}
+header p{margin:5px 0 0;color:#586273}
+main{max-width:900px;margin:24px auto;padding:0 14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin-bottom:18px}
+h2{font-size:18px;color:var(--blue);margin:0 0 15px}
+h3{font-size:15px;margin:16px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+label{font-weight:600;font-size:14px}
+input[type=text],input[type=date],input[type=time],textarea{width:100%;padding:10px;border:1px solid #aeb6c2;border-radius:7px;font:inherit;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.options{display:grid;grid-template-columns:1fr;gap:8px}
+.options label{font-weight:400;display:flex;gap:9px;align-items:flex-start}
+.options input{margin-top:4px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+button{border:0;border-radius:8px;padding:13px 18px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:white}
+.secondary{background:#e7ebf1;color:#20242a}
+.note{font-size:13px;color:#596273}
+#formView{display:block}
+#docView{display:none;background:white;padding:28px;box-shadow:0 2px 12px #0001}
+.doc-page{font-family:Arial,sans-serif;font-size:10px;line-height:1.25;color:#111}
+.doc-page h2{color:#111;text-align:center;font-size:16px;margin:9px 0}
+.doc-page h3{font-size:13px;text-decoration:underline;margin:16px 0 7px}
+.doc-header{text-align:center;border-bottom:1px solid #777;padding-bottom:8px;margin-bottom:10px}
+.doc-header strong{font-size:13px}
+.doc-line{margin:6px 0}
+.doc-box{border:1px solid #555;padding:10px;margin:9px 0}
+.doc-options{display:grid;grid-template-columns:1fr;gap:3px}
+.doc-check{font-size:9.5px;line-height:1.25;break-inside:avoid;margin:1px 0}
+.doc-desc{min-height:145px;border:1px solid #555;padding:9px;white-space:pre-wrap}
+.doc-sign{margin:24px 0 20px;text-align:center}
+.doc-footer{text-align:center;font-size:8.5px;color:#333;border-top:1px solid #aaa;padding-top:7px;margin-top:22px}
+.page-break{break-before:page;page-break-before:always}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:16px}#docView{padding:12px}}
+@media print{
+ body{background:#fff}
+ header, #formView, .screen-only{display:none!important}
+ main{max-width:none;margin:0;padding:0}
+ #docView{display:block!important;box-shadow:none;padding:0}
+ .doc-page{font-size:9.5px;line-height:1.22}
+ .doc-check{font-size:9px;line-height:1.2}
+ .page-break{break-before:page;page-break-before:always}
+ @page{size:A4;margin:10mm}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Parte de convivencia</h1>
+  <p>IES Güímar · Versión inicial</p>
+</header>
+<main>
+<section id="formView">
+  <div class="panel">
+    <h2>Nuevo parte de incidencia</h2>
+    <p class="note">Rellena los datos y pulsa «Generar PDF». En esta primera versión no se envía ni se almacena información.</p>
+    <div class="grid">
+      <div class="field"><label for="grupo">Grupo</label><input id="grupo" type="text"></div>
+      <div class="field"><label for="alumno">Alumno/a</label><input id="alumno" type="text"></div>
+      <div class="field"><label for="cial">CIAL</label><input id="cial" type="text"></div>
+      <div class="field"><label for="fecha">Fecha de los hechos</label><input id="fecha" type="date"></div>
+      <div class="field"><label for="hora">Hora</label><input id="hora" type="time"></div>
+      <div class="field"><label for="docente">Docente que comunica los hechos</label><input id="docente" type="text"></div>
+      <div class="field full"><label>Comunicación al padre/madre/responsable legal (en caso de alumnado menor de edad)</label>
+        <div class="options">
+          <label><input type="radio" name="familia" value="Sí"> Sí</label>
+          <label><input type="radio" name="familia" value="No"> No</label>
+        </div>
+      </div>
+      <div class="field"><label for="fechaFamilia">Fecha de comunicación</label><input id="fechaFamilia" type="date"></div>
+      <div class="field"><label>Medio de comunicación</label><div class="options">
+        <label><input type="checkbox" name="medio" value="Teléfono"> Teléfono</label>
+        <label><input type="checkbox" name="medio" value="Entrevista"> Entrevista</label>
+        <label><input type="checkbox" name="medio" value="Otros"> Otros</label>
+      </div></div>
+      <div class="field full"><label>¿Se ha informado al alumno?</label><div class="options">
+        <label><input type="radio" name="informado" value="Sí"> Sí</label>
+        <label><input type="radio" name="informado" value="No"> No</label>
+      </div></div>
+      <div class="field"><label for="fechaAlumno">Fecha</label><input id="fechaAlumno" type="date"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>2. Relación de conductas contrarias a las normas de convivencia de carácter grave</h2>
+    <p class="note">Artículo 38.1 D 169/26 · Se pueden marcar varias.</p>
+    <div class="options" id="conductas">
+      <label><input type="checkbox" value="a) La falta injustificada de puntualidad o de asistencia a clase, o a cualquier otra actividad programada por el centro, cuando sea reiterada."> a) La falta injustificada de puntualidad o de asistencia a clase, o a cualquier otra actividad programada por el centro, cuando sea reiterada.</label>
+      <label><input type="checkbox" value="b) La salida no autorizada del centro o de cualquier actividad programada en distintos entornos educativos."> b) La salida no autorizada del centro o de cualquier actividad programada en distintos entornos educativos.</label>
+      <label><input type="checkbox" value="c) La desobediencia a los miembros del equipo directivo o al profesorado, así como al resto del personal del centro en el ejercicio de sus funciones."> c) La desobediencia a los miembros del equipo directivo o al profesorado, así como al resto del personal del centro en el ejercicio de sus funciones.</label>
+      <label><input type="checkbox" value="d) Una conducta disruptiva reiterada que impida el derecho al estudio de sus compañeros o compañeras, o el desempeño de la función docente."> d) Una conducta disruptiva reiterada que impida el derecho al estudio de sus compañeros o compañeras, o el desempeño de la función docente.</label>
+      <label><input type="checkbox" value="e) La alteración del orden en cualquier lugar del centro, en el transporte escolar, en el comedor o en la realización de actividades fuera del centro, cuando no constituyan conductas muy graves."> e) La alteración del orden en cualquier lugar del centro, en el transporte escolar, en el comedor o en la realización de actividades fuera del centro, cuando no constituyan conductas muy graves.</label>
+      <label><input type="checkbox" value="f) La omisión del deber de comunicar al personal del centro cualquier situación de violencia, o que pueda poner en riesgo grave la integridad física o moral de otros miembros de la comunidad educativa que la presencie o de la que tenga conocimiento."> f) La omisión del deber de comunicar al personal del centro cualquier situación de violencia, o que pueda poner en riesgo grave la integridad física o moral de otros miembros de la comunidad educativa que la presencie o de la que tenga conocimiento.</label>
+      <label><input type="checkbox" value="g) El uso reiterado de dispositivos móviles, cuando no se respeten las restricciones establecidas por el centro."> g) El uso reiterado de dispositivos móviles, cuando no se respeten las restricciones establecidas por el centro.</label>
+      <label><input type="checkbox" value="h) El incumplimiento de una medida correctora impuesta por haber cometido una falta leve."> h) El incumplimiento de una medida correctora impuesta por haber cometido una falta leve.</label>
+      <label><input type="checkbox" value="i) El incumplimiento de las medidas dirigidas a reparar los daños materiales a las instalaciones, recursos o pertenencias, o a asumir su coste."> i) El incumplimiento de las medidas dirigidas a reparar los daños materiales a las instalaciones, recursos o pertenencias, o a asumir su coste.</label>
+      <label><input type="checkbox" value="j) El incumplimiento de la realización de las tareas sustitutivas impuestas, según el artículo 45.2.g) de este Decreto."> j) El incumplimiento de la realización de las tareas sustitutivas impuestas, según el artículo 45.2.g) de este Decreto.</label>
+      <label><input type="checkbox" value="k) La realización de cualquier acto contrario a las normas de convivencia de carácter grave, ya sea colectivo o individual."> k) La realización de cualquier acto contrario a las normas de convivencia de carácter grave, ya sea colectivo o individual.</label>
+      <label><input type="checkbox" value="l) La reiteración de faltas leves constituye una falta grave."> l) La reiteración de faltas leves constituye una falta grave.</label>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>3. Descripción de la conducta o conductas contrarias a la convivencia escolar</h2>
+    <div class="options">
+      <label><input type="checkbox" name="lugar" value="En clase"> En clase</label>
+      <label><input type="checkbox" name="lugar" value="En el intercambio de clase"> En el intercambio de clase</label>
+      <label><input type="checkbox" name="lugar" value="Entrada/Salida"> Entrada/Salida</label>
+      <label><input type="checkbox" name="lugar" value="Recreo/Guardia"> Recreo/Guardia</label>
+    </div>
+    <div class="field" style="margin-top:12px"><label for="descripcion">Relación secuencial de los hechos y descripción de las personas que intervienen</label><textarea id="descripcion"></textarea></div>
+  </div>
+
+  <div class="panel">
+    <h2>4. Propuesta de medida de convivencia</h2>
+    <p class="note">Artículo 45.2 D 169/26 · Medidas ante conductas graves cuando no se tengan en cuenta agravantes. Se pueden marcar varias.</p>
+    <div class="options" id="medidas1">
+      <label><input type="checkbox" value="a) Participación activa en el procedimiento de mediación formal, así como en cualquier otro procedimiento de resolución pacífica de conflictos."> a) Participación activa en el procedimiento de mediación formal, así como en cualquier otro procedimiento de resolución pacífica de conflictos.</label>
+      <label><input type="checkbox" value="b) Cambio de grupo del alumno o de la alumna, con carácter temporal o definitivo."> b) Cambio de grupo del alumno o de la alumna, con carácter temporal o definitivo.</label>
+      <label><input type="checkbox" value="c) Suspensión del derecho de asistir a las clases de una o varias áreas o materias, ámbitos o módulos, sin que la medida pueda exceder de tres días lectivos."> c) Suspensión del derecho de asistir a las clases de una o varias áreas o materias, ámbitos o módulos, sin que la medida pueda exceder de tres días lectivos.</label>
+      <label><input type="checkbox" value="d) Suspensión del derecho a utilizar el servicio de comedor o el servicio de transporte escolar por un periodo máximo de tres días lectivos, cuando la conducta contraria a la convivencia haya tenido lugar durante la utilización de estos servicios."> d) Suspensión del derecho a utilizar el servicio de comedor o el servicio de transporte escolar por un periodo máximo de tres días lectivos, cuando la conducta contraria a la convivencia haya tenido lugar durante la utilización de estos servicios.</label>
+      <label><input type="checkbox" value="e) Suspensión del derecho a participar en actividades extraescolares por un periodo que no podrá sobrepasar el final del trimestre académico en que haya tenido lugar la conducta contraria a la convivencia o, en caso de haber tenido lugar en el último mes del trimestre académico, el final del trimestre inmediatamente siguiente."> e) Suspensión del derecho a participar en actividades extraescolares por un periodo que no podrá sobrepasar el final del trimestre académico en que haya tenido lugar la conducta contraria a la convivencia o, en caso de haber tenido lugar en el último mes del trimestre académico, el final del trimestre inmediatamente siguiente.</label>
+      <label><input type="checkbox" value="f) Suspensión del derecho a participar en las actividades complementarias que tengan lugar fuera o dentro del centro educativo por un periodo que no podrá sobrepasar el final del trimestre académico en que haya tenido lugar la conducta contraria a la convivencia o, en caso de haber tenido lugar en el último mes del trimestre académico, el final del trimestre inmediatamente siguiente."> f) Suspensión del derecho a participar en las actividades complementarias que tengan lugar fuera o dentro del centro educativo por un periodo que no podrá sobrepasar el final del trimestre académico en que haya tenido lugar la conducta contraria a la convivencia o, en caso de haber tenido lugar en el último mes del trimestre académico, el final del trimestre inmediatamente siguiente.</label>
+      <label><input type="checkbox" value="g) Realización de trabajos educativos o de servicios a la comunidad educativa que contribuyan a la reparación del daño causado. Esta medida no podrá ser impuesta sin autorización de las personas representantes legales, en el caso del alumnado menor de edad, teniendo que ser aceptada por el alumno o la alumna, si es mayor de edad y debe contar con la atención adecuada."> g) Realización de trabajos educativos o de servicios a la comunidad educativa que contribuyan a la reparación del daño causado. Esta medida no podrá ser impuesta sin autorización de las personas representantes legales, en el caso del alumnado menor de edad, teniendo que ser aceptada por el alumno o la alumna, si es mayor de edad y debe contar con la atención adecuada.</label>
+      <label><input type="checkbox" value="h) En todo caso, se priorizará que estos trabajos o servicios estén directamente relacionados con el tipo de conducta corregida y orientados a desarrollar actitudes de responsabilidad y compromiso con la comunidad."> h) En todo caso, se priorizará que estos trabajos o servicios estén directamente relacionados con el tipo de conducta corregida y orientados a desarrollar actitudes de responsabilidad y compromiso con la comunidad.</label>
+    </div>
+    <p class="note">Artículo 45.4 D 169/26 · Medidas ante conductas graves cuando se tengan en cuenta agravantes. Las circunstancias agravantes se enumeran en el artículo 41.3 D 169/26.</p>
+    <div class="options" id="medidas2">
+      <label><input type="checkbox" value="a) Suspensión del derecho de asistencia a las clases de una o varias áreas o materias por un periodo de tres a diez días lectivos, sin pérdida de la evaluación continua, en las condiciones del artículo 42."> a) Suspensión del derecho de asistencia a las clases de una o varias áreas o materias por un periodo de tres a diez días lectivos, sin pérdida de la evaluación continua, en las condiciones del artículo 42.</label>
+      <label><input type="checkbox" value="b) Suspensión del derecho de asistencia al centro por un periodo de tres a diez días lectivos sin pérdida de la evaluación continua, en las condiciones del artículo 42."> b) Suspensión del derecho de asistencia al centro por un periodo de tres a diez días lectivos sin pérdida de la evaluación continua, en las condiciones del artículo 42.</label>
+      <label><input type="checkbox" value="c) Suspensión del derecho a beneficiarse de una medida de compensación de las establecidas en el centro por un periodo que no podrá sobrepasar el final del trimestre académico en que haya tenido lugar la conducta a corregir o, en caso de haber tenido lugar en el último mes del trimestre académico, el final del trimestre inmediatamente siguiente, cuando la conducta contraria a la convivencia haya tenido lugar con ocasión de la aplicación de las medidas mencionadas."> c) Suspensión del derecho a beneficiarse de una medida de compensación de las establecidas en el centro por un periodo que no podrá sobrepasar el final del trimestre académico en que haya tenido lugar la conducta a corregir o, en caso de haber tenido lugar en el último mes del trimestre académico, el final del trimestre inmediatamente siguiente, cuando la conducta contraria a la convivencia haya tenido lugar con ocasión de la aplicación de las medidas mencionadas.</label>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Firma y propuesta de Dirección</h2>
+    <div class="field"><label for="firma">Firmado docente (nombre y apellidos)</label><input id="firma" type="text"></div>
+    <div class="field" style="margin-top:14px"><label for="direccion">Propuesta de medida correctora por la Dirección</label><textarea id="direccion" placeholder="Este apartado puede dejarse en blanco para que lo complete Dirección."></textarea></div>
+  </div>
+  <div class="panel">
+    <div class="actions">
+      <button class="primary" type="button" onclick="generateDocument()">Generar PDF</button>
+      <button class="secondary" type="button" onclick="resetForm()">Limpiar formulario</button>
+    </div>
+    <p class="note">Al generar el PDF se abrirá la ventana de impresión del dispositivo. Selecciona «Guardar como PDF» o la opción equivalente.</p>
+  </div>
+</section>
+
+<section id="docView">
+  <div class="doc-page" id="printContent"></div>
+  <div class="actions screen-only" style="margin-top:18px">
+    <button class="primary" onclick="window.print()">Descargar / Guardar como PDF</button>
+    <button class="secondary" onclick="backToForm()">Volver al formulario</button>
+  </div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function val(id){return $(id).value.trim()||"—"}
+function selected(name){return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x=>x.value)}
+function checked(id){return [...$(id).querySelectorAll('input:checked')].map(x=>x.value)}
+function renderAllOptions(id){return [...$(id).querySelectorAll('input[type=checkbox]')].map(x=>`<div class="doc-check">${x.checked?'☒':'☐'} ${esc(x.value)}</div>`).join('')}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function generateDocument(){
+ const family=selected('familia')[0]||'—', informed=selected('informado')[0]||'—';
+ const medios=selected('medio').join(', ')||'—', lugares=selected('lugar').join(', ')||'—';
+ const conductas=checked('conductas'), m1=checked('medidas1'), m2=checked('medidas2');
+ const html=`<div class="doc-header"><strong>GOBIERNO DE CANARIAS · IES GÜÍMAR</strong><br>Centro Educativo: IES Güímar · N.º Resolución: __________ / Fecha Resolución: ____/____/______</div>
+ <h3>1. INTERESADO</h3>
+ <div class="doc-line"><b>Grupo:</b> ${esc(val('grupo'))} &nbsp; <b>Alumno/a:</b> ${esc(val('alumno'))} &nbsp; <b>CIAL:</b> ${esc(val('cial'))}</div>
+ <div class="doc-line"><b>Fecha de los hechos:</b> ${esc(val('fecha'))} &nbsp; <b>Hora:</b> ${esc(val('hora'))}</div>
+ <div class="doc-line"><b>Docente:</b> ${esc(val('docente'))}</div>
+ <div class="doc-line"><b>Comunicación al padre/madre/Responsable legal:</b> ${esc(family)} &nbsp; <b>Fecha:</b> ${esc(val('fechaFamilia'))} &nbsp; <b>Medio:</b> ${esc(medios)}</div>
+ <div class="doc-line"><b>¿Se ha informado al alumno?</b> ${esc(informed)} &nbsp; <b>Fecha:</b> ${esc(val('fechaAlumno'))}</div>
+ <h3>2. RELACIÓN DE CONDUCTAS CONTRARIAS A LAS NORMAS DE CONVIVENCIA DE CARÁCTER GRAVE</h3>
+ <p>Artículo 38.1 D 169/26. Conductas seleccionadas:</p><div class="doc-box">${renderAllOptions('conductas')}</div>
+ <h3>3. DESCRIPCIÓN DE LA CONDUCTA O CONDUCTAS CONTRARIAS A LA CONVIVENCIA ESCOLAR</h3>
+ <div class="doc-line"><b>Lugar:</b> ${esc(lugares)}</div>
+ <div class="doc-desc">${esc(val('descripcion'))}</div>
+ <div class="doc-footer">Instituto de Enseñanza Secundaria de Güímar · C/ Honduras nº 9 · 38500 Güímar · Santa Cruz de Tenerife – Islas Canarias<br>Teléfono: +34 922 51 16 00 · email: 38001671@gobiernodecanarias.org</div>
+ <div class="page-break"></div>
+ <h3>4. PROPUESTA DE MEDIDA DE CONVIVENCIA</h3>
+ <p><b>Artículo 45.2 D 169/26:</b> medidas ante conductas contrarias a la convivencia de carácter grave, cuando no se tengan en cuenta agravantes.</p>
+ <div class="doc-box">${renderAllOptions('medidas1')}</div>
+ <p><b>Artículo 45.4 D 169/26:</b> medidas ante conductas contrarias a la convivencia de carácter grave, cuando se tengan en cuenta agravantes. Las circunstancias agravantes se enumeran en el artículo 41.3 D 169/26.</p>
+ <div class="doc-box">${renderAllOptions('medidas2')}</div>
+ <div class="doc-sign"><b>FIRMADO DOCENTE:</b> ${esc(val('firma'))}</div>
+ <p>En su virtud, por la Dirección del centro se propone adoptar la siguiente(s) medida(s) correctora(s) al alumno reseñado en dicho artículo, en el presente caso, resulta de aplicación:</p>
+ <div class="doc-desc">${esc(val('direccion'))}</div>
+ <div class="doc-footer">Instituto de Enseñanza Secundaria de Güímar · Documento generado a partir del formulario digital.</div>`;
+ $('printContent').innerHTML=html;
+ $('formView').style.display='none'; $('docView').style.display='block';
+ window.scrollTo(0,0);
+ setTimeout(()=>window.print(),300);
+}
+function backToForm(){$('docView').style.display='none';$('formView').style.display='block';window.scrollTo(0,0)}
+function resetForm(){if(confirm('¿Seguro que quieres borrar todos los campos?'))document.querySelectorAll('#formView input, #formView textarea').forEach(x=>{if(x.type==='checkbox'||x.type==='radio')x.checked=false;else x.value=''});}
+const today=new Date();$('fecha').value=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+</script>
+</body></html>
