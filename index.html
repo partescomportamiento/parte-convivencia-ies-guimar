@@ -5,23 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parte de convivencia · IES Güímar</title>
 <style>
-
-.doc-brandbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 7px;min-height:18mm}
-.doc-brandbar img{object-fit:contain;display:block}
-.doc-brandbar .gov-logo{width:43mm;height:19mm}
-.doc-brandbar .ies-logo{width:29mm;height:19mm}
-.doc-header{font-family:"Times New Roman",serif}
-.doc-header strong{font-size:13px}
-.doc-footer{color:#1b3485;font-weight:600}
-.doc-box{padding:0;border:1px solid #444;margin:6px 0}
-.doc-row{display:grid;grid-template-columns:7mm 1fr;border-bottom:1px solid #777;break-inside:avoid}
-.doc-row:last-child{border-bottom:0}
-.doc-row-mark{border-right:1px solid #777;text-align:center;padding:2px 0;font-size:9px}
-.doc-row-text{padding:2px 4px;font-size:8.7px;line-height:1.16}
-.doc-location{display:flex;gap:14px;flex-wrap:wrap;margin:5px 0}
-.doc-location span{white-space:nowrap}
-.doc-location .loc-choice{display:inline-flex;gap:3px;align-items:center}
-.doc-location .loc-box{display:inline-block;width:11px;height:11px;border:1px solid #222;text-align:center;line-height:10px;font-size:9px}
 :root{--blue:#173b70;--line:#c9ced6;--bg:#f3f5f8}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);font:16px/1.45 Arial,sans-serif;color:#20242a}
@@ -43,73 +26,51 @@ textarea{min-height:110px;resize:vertical}
 .options input{margin-top:4px}
 .actions{display:flex;gap:12px;flex-wrap:wrap}
 button{border:0;border-radius:8px;padding:13px 18px;font-size:15px;font-weight:700;cursor:pointer}
-.primary{background:var(--blue);color:white}
-.secondary{background:#e7ebf1;color:#20242a}
+.primary{background:var(--blue);color:white}.secondary{background:#e7ebf1;color:#20242a}
 .note{font-size:13px;color:#596273}
-#formView{display:block}
-#docView{display:none;background:white;padding:28px;box-shadow:0 2px 12px #0001}
-.doc-page{font-family:Arial,sans-serif;font-size:10px;line-height:1.25;color:#111}
-.doc-page h2{color:#111;text-align:center;font-size:16px;margin:9px 0}
-.doc-page h3{font-size:13px;text-decoration:underline;margin:16px 0 7px}
-.doc-header{text-align:center;border-bottom:1px solid #777;padding-bottom:8px;margin-bottom:10px}
-.doc-header strong{font-size:13px}
-.doc-line{margin:6px 0}
-.doc-box{border:1px solid #555;padding:10px;margin:9px 0}
-.doc-options{display:grid;grid-template-columns:1fr;gap:3px}
-.doc-check{font-size:9.5px;line-height:1.25;break-inside:avoid;margin:1px 0}
-.doc-desc{min-height:145px;border:1px solid #555;padding:9px;white-space:pre-wrap}
-.doc-sign{margin:24px 0 20px;text-align:center}
-.doc-footer{text-align:center;font-size:8.5px;color:#333;border-top:1px solid #aaa;padding-top:7px;margin-top:22px}
-.page-break{break-before:page;page-break-before:always}
+#formView{display:block}#docView{display:none;background:white;padding:28px;box-shadow:0 2px 12px #0001}
+/* Documento impreso: proporciones y tipografía del modelo oficial */
+.doc-page{font-family:Arial,sans-serif;font-size:8.5px;line-height:1.16;color:#111;background:#fff;padding:0}
+.doc-page-inner{display:flex;flex-direction:column;min-height:0}
+.doc-brandbar{display:flex;align-items:center;justify-content:space-between;gap:12mm;margin:0 0 2mm;min-height:17mm}
+.doc-brandbar img{object-fit:contain;display:block}
+.doc-brandbar .gov-logo{width:39mm;height:17mm}
+.doc-brandbar .ies-logo{width:27mm;height:17mm}
+.doc-topline{display:flex;justify-content:space-between;font-size:7.5px;margin:0 0 2mm}
+.doc-header{font-family:"Times New Roman",serif;text-align:center;border-bottom:1px solid #333;padding:0 0 2mm;margin-bottom:2.5mm;font-size:8.5px}
+.doc-header strong{font-size:12px;letter-spacing:.15px}
+.doc-page h3{font-family:Arial,sans-serif;font-size:9.3px;font-weight:700;margin:3mm 0 1.5mm;text-transform:uppercase;text-decoration:none;color:#111}
+.doc-line{margin:1.7mm 0;font-size:9.5px;line-height:1.25}
+.doc-section-note{font-size:7.8px;margin:1mm 0 1.5mm}
+.doc-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:1mm 9mm}
+.doc-info-item{border-bottom:1px dotted #777;padding:1.8mm 0;font-size:11.2px;line-height:1.25;min-width:0}
+.doc-box{border:1px solid #555;padding:0;margin:1.5mm 0 2mm}
+.doc-row{display:grid;grid-template-columns:7mm 1fr;border-bottom:1px solid #777;break-inside:avoid;page-break-inside:avoid}
+.doc-row:last-child{border-bottom:0}
+.doc-row-mark{border-right:1px solid #777;text-align:center;padding:1mm 0;font-size:8px}
+.doc-row-text{padding:.75mm 1.3mm;font-size:7.65px;line-height:1.13}
+.doc-location{display:flex;gap:5mm;flex-wrap:wrap;margin:1.5mm 0 2mm;font-size:8px}
+.doc-location span{white-space:nowrap}
+.doc-location .loc-choice{display:inline-flex;gap:1mm;align-items:center}
+.doc-location .loc-box{display:inline-block;width:3.2mm;height:3.2mm;border:1px solid #222;text-align:center;line-height:3mm;font-size:7px;font-style:normal}
+.doc-desc{height:57mm;border:1px solid #555;padding:2mm;white-space:pre-wrap;font-size:8.2px}
+.doc-sign{margin:5mm 0 4mm;text-align:right;font-size:8px}
+.doc-director{height:38mm;border:1px solid #555;padding:2mm;white-space:pre-wrap;font-size:8.2px}
+.doc-footer{text-align:center;font-size:6.8px;color:#222;border-top:1px solid #777;padding-top:1.5mm;margin-top:auto}
+.doc-page + .doc-page{margin-top:8mm}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:16px}#docView{padding:12px}}
 @media print{
- body{background:#fff}
- header, #formView, .screen-only{display:none!important}
- main{max-width:none;margin:0;padding:0}
- #docView{display:block!important;box-shadow:none;padding:0}
- .doc-page{font-size:9.5px;line-height:1.22}
- .doc-check{font-size:9px;line-height:1.2}
- .page-break{break-before:page;page-break-before:always}
- @page{size:A4;margin:10mm}
-}
-
-/* Maquetación del parte para impresión en A4 */
-.doc-page{font-family:Arial,sans-serif;font-size:9.2px;line-height:1.22;color:#111}
-.doc-page h2{color:#111;text-align:center;font-size:15px;margin:7px 0}
-.doc-page h3{font-size:11px;text-decoration:none;font-weight:700;margin:10px 0 5px;text-transform:uppercase}
-.doc-header{text-align:center;border-bottom:1px solid #333;padding:0 0 7px;margin-bottom:8px;font-size:9px}
-.doc-header strong{font-size:13px;letter-spacing:.3px}
-.doc-line{margin:4px 0}
-.doc-box{border:1px solid #555;padding:6px 8px;margin:6px 0}
-.doc-options{display:grid;grid-template-columns:1fr;gap:2px}
-.doc-check{font-size:8.7px;line-height:1.18;break-inside:avoid;margin:1px 0}
-.doc-desc{min-height:61mm;border:1px solid #555;padding:8px;white-space:pre-wrap}
-.doc-sign{margin:18px 0 14px;text-align:right}
-.doc-footer{text-align:center;font-size:7.7px;color:#333;border-top:1px solid #777;padding-top:5px;margin-top:8px}
-.doc-page-inner{min-height:0;display:flex;flex-direction:column}
-.doc-footer{margin-top:8mm}
-.doc-page + .doc-page{margin-top:22px}
-.doc-page{background:#fff;padding:0}
-.doc-topline{display:flex;justify-content:space-between;font-size:8px;margin-bottom:4px}
-.doc-section-note{font-size:8.5px;margin:3px 0 5px}
-.doc-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
-.doc-info-item{border-bottom:1px dotted #777;padding:2px 0}
-.doc-location{display:flex;gap:18px;flex-wrap:wrap;margin:5px 0}
-.doc-location span{white-space:nowrap}
-.doc-director{min-height:45mm;border:1px solid #555;padding:8px;white-space:pre-wrap}
-@media print{
-  body{background:#fff}
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
   header,#formView,.screen-only{display:none!important}
-  main{max-width:none;margin:0;padding:0}
-  #docView{display:block!important;box-shadow:none;padding:0}
-  .doc-page{font-size:9.2px;line-height:1.2;page-break-after:always;break-after:page;overflow:visible}
+  main{max-width:none!important;margin:0!important;padding:0!important}
+  #docView{display:block!important;box-shadow:none!important;padding:0!important;margin:0!important}
+  .doc-page{width:100%;height:277mm;min-height:277mm;max-height:277mm;overflow:hidden;page-break-after:always;break-after:page;margin:0!important;padding:0!important}
   .doc-page:last-child{page-break-after:auto;break-after:auto}
-  .doc-footer{margin-top:8mm}
-  .doc-check{font-size:8.7px;line-height:1.16}
-  .doc-page-inner{min-height:0}
-  @page{size:A4;margin:10mm}
+  .doc-page-inner{height:100%;min-height:100%}
+  .doc-footer{margin-top:auto}
+  .doc-row,.doc-row-text,.doc-info-item{break-inside:avoid;page-break-inside:avoid}
+  @page{size:A4 portrait;margin:10mm}
 }
-
 </style>
 </head>
 <body>
@@ -209,12 +170,12 @@ button{border:0;border-radius:8px;padding:13px 18px;font-size:15px;font-weight:7
       <button class="primary" type="button" onclick="generateDocument()">Generar PDF</button>
       <button class="secondary" type="button" onclick="resetForm()">Limpiar formulario</button>
     </div>
-    <p class="note">Al generar el PDF se abrirá la ventana de impresión del dispositivo. Selecciona «Guardar como PDF» o la opción equivalente.</p>
+    <p class="note">Al generar el PDF, selecciona «Guardar como PDF». En Chrome, abre «Más ajustes» y desmarca «Encabezados y pies de página» para que no aparezca la ruta del archivo ni la dirección web.</p>
   </div>
 </section>
 
 <section id="docView">
-  <div class="doc-page" id="printContent"></div>
+  <div id="printContent"></div>
   <div class="actions screen-only" style="margin-top:18px">
     <button class="primary" onclick="window.print()">Descargar / Guardar como PDF</button>
     <button class="secondary" onclick="backToForm()">Volver al formulario</button>
